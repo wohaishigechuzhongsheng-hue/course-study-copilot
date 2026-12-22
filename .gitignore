@@ -1,0 +1,26 @@
+# Runtime workdirs & generated outputs
+.zhs/
+mooc-work/
+work*/
+review/
+edge-profile/
+
+# Local question banks, course configs & user settings
+question-bank.json
+courses.json
+settings.json
+
+# Temp, backup & log artifacts
+*.corrupt-*
+*.tmp-*
+*.log
+*.jsonl
+
+# Secrets & environment files
+.env
+.env.*
+
+# Dependencies & OS artifacts
+node_modules/
+.DS_Store
+Thumbs.db

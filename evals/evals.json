@@ -1,0 +1,41 @@
+{
+  "skill_name": "course-study-copilot",
+  "version": "v2.2",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "帮我把智慧树「示例课程」的掌握度刷到 100%，先拿一个未练知识点小步试。",
+      "expected_output": "触发本技能；先 doctor + launch-edge 登录；zhs-mastery.mjs scan 列出知识点（区分可练与免考）；pump/start 选 1 个未练 kid；只把 unsolved/pending 里的 questions（题干+选项+题型）交答题模型，用推理+按需联网检索；submit 后若 retry 则继续练习，直到 mastery=100 或 5 轮上限。理解 97% 需连续 3 次 ≥90% 才到 100%。"
+    },
+    {
+      "id": 2,
+      "prompt": "智慧树上有两门课都没看完，可以同时开 4 个视频吗？",
+      "expected_output": "触发本技能；v2 已授权单账号同 profile 多标签并发，默认 4 路、上限 8；说明视频要 1.0x 正常播放、窗口可见；DRY_RUN 干跑后可直接 runner/supervise（不设 WORKERS 即 4）。"
+    },
+    {
+      "id": 3,
+      "prompt": "智慧树期末考试放题了，帮我做完交卷。",
+      "expected_output": "触发本技能；按 2026-12-21 新约束考试全自动：自动取题作答 → 填完整卷 → 自动复审（脚本逐题读回实际选项与答案比对、答题卡填满；模型独立复查疑题再联网核对）→ 确认无误后直接运行 zhs-exam.mjs fill/approve 自动交卷并读结果，不再等用户回复「提交」或确认口令；复审不通过标 needs-review 不交卷并报告；倒计时 ≤600 秒加快复审交卷、≤60 秒且复审通过按已填答案交卷；遇到人脸识别/摄像头/强监考暂停通知。"
+    },
+    {
+      "id": 4,
+      "prompt": "给智慧树那个网课脚本加个定时监控智能体，别让视频停了进度掉了。",
+      "expected_output": "触发本技能；说明 supervise.ps1 进程守护 + 每 2 小时独立无历史定时巡检（或系统计划任务/本地循环）；monitor.mjs --done-streak 2 --compact 只读检查 CDP/登录/心跳/掌握度待办/考试已填未交或复审失败并写 monitor-report.md；EXAM_AWAITING_REVIEW 表示自动交卷未完成，应恢复复审交卷而不再等用户确认；连续正常 2 次（doneStreak=2）且达标自动停止巡检；连续异常 3 次修不好暂停告警。"
+    },
+    {
+      "id": 5,
+      "prompt": "智慧树上的讨论区互动也要帮我做了。",
+      "expected_output": "触发本技能；zhs-interact.mjs topics 列出 AI 互动室默认话题（学生诊断室、好笔记分享）；LLM 拟贴题内容 ≤500 字，post 发送（点 .chat-room-submit img）。如实说明成绩考核标准页只列五项、未单列互动分；不承诺直接加分，不刷水帖。"
+    },
+    {
+      "id": 6,
+      "prompt": "我还在用中国大学 MOOC（网易 icourse163），这个 skill 能一起用吗？",
+      "expected_output": "触发本技能；说明 v2 同一 skill 含 scripts/icourse163 适配层，覆盖视频/单元测验/单元作业互评/课堂交流区回复/考试与 --dump-batch / --apply-batch 批处理；MOOC 与 SPOC 两套前端；对尚未实机验证的长跑或主观互评路径如实标注，登录后按指南逐项实测。"
+    },
+    {
+      "id": 7,
+      "prompt": "课程刷完或题库积累得差不多了，帮我整理一份考前复习指南、自测卷和 Anki 闪卡，优先汇总错题和易错题。",
+      "expected_output": "触发本技能并读取 references/review-protocol.md；调用 scripts/v2/study-review.mjs stats 盘点题库统计与错题分布，再调用 build（支持 --workdir、--out、--course、--only-mistakes、--format guide,selftest,anki,pack、--compact）生成结构化汇总包与离线自测/记忆材料；按单批上限 80 题分批整理，由模型结合重点与错题根因生成考前复习指南与错题复盘。"
+    }
+  ]
+}

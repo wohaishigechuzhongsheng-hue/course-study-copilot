@@ -1,0 +1,18 @@
+{
+  "_说明": "复制为 <workdir>/courses.json 后按需修改；也可直接运行 scripts/scan-courses.mjs 自动生成。key 用于命名 state-<key>.json，建议用短英文。",
+  "generatedAt": "2026-09-24T00:00:00.000Z",
+  "courses": [
+    {
+      "key": "course_a",
+      "name": "示例课程A 2026年秋冬学期",
+      "courseId": "1000000000000000001",
+      "catalogId": "100001"
+    },
+    {
+      "key": "course_b",
+      "name": "示例课程B 2026年秋冬学期",
+      "courseId": "1000000000000000002",
+      "catalogId": "100002"
+    }
+  ]
+}
